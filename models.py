@@ -4,13 +4,16 @@ from typing import Dict
 
 class Result:
     def __init__(self, status_code: int, reason: str = "", data: List[Dict] = None):
-        """Store basic Response info.
+        """Store basic pieces of Response: status code, reason, and data.
         
         TODO: Be more descriptive...
         """
         self.status_code = int(status_code)
         self.reason = str(reason)
         self.data = data if data else []
+    
+    def __str__(self):
+        return f"{self.status_code} - {self.reason}"
 
 class Generation:
     def __init__(
@@ -40,8 +43,7 @@ class Pokemon:
         order: int, is_default: bool, game_indices: List[Dict],
         types: List[Dict], abilities: List[Dict],
         past_types: List[Dict], past_abilities: List[Dict],
-        stats: List[Dict],
-        #moves: List[Dict], sprites: List[Dict],
+        stats: List[Dict], moves: List[Dict], sprites: List[Dict],
         #forms, species,
         **kwargs
     ):
@@ -62,4 +64,6 @@ class Pokemon:
         self.past_types = past_types
         self.past_abilities = past_abilities
         self.stats = stats
+        self.moves = moves
+        self.spries = sprites
         self.__dict__.update(kwargs)
